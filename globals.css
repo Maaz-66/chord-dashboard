@@ -1,0 +1,185 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-light: var(--primary-light);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-destructive: var(--destructive);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+/* Dark is the default theme for the Chord dashboard */
+:root {
+  color-scheme: dark;
+  --radius: 0.75rem;
+
+  --background: #0d0b14;
+  --foreground: #e2def2;
+  --card: #16132a;
+  --card-foreground: #e2def2;
+  --popover: #16132a;
+  --popover-foreground: #e2def2;
+  --sidebar: #0a0812;
+  --sidebar-foreground: #7a7695;
+
+  --primary: #8b7ee8;
+  --primary-foreground: #0d0b14;
+  --primary-light: #c4bdf8;
+
+  --secondary: #1e1a38;
+  --secondary-foreground: #e2def2;
+  --muted: #1e1a38;
+  --muted-foreground: #7a7695;
+  --accent: #1e1a38;
+  --accent-foreground: #e2def2;
+
+  --border: #221e3d;
+  --input: #221e3d;
+  --ring: #8b7ee8;
+
+  --success: #22c55e;
+  --warning: #f97316;
+  --destructive: #ef4444;
+
+  --chart-1: #8b7ee8;
+  --chart-2: #22c55e;
+  --chart-3: #c4bdf8;
+}
+
+.light {
+  color-scheme: light;
+  --background: #f4f3fb;
+  --foreground: #1a1730;
+  --card: #ffffff;
+  --card-foreground: #1a1730;
+  --popover: #ffffff;
+  --popover-foreground: #1a1730;
+  --sidebar: #ffffff;
+  --sidebar-foreground: #6b6789;
+
+  --primary: #6b5dd3;
+  --primary-foreground: #ffffff;
+  --primary-light: #8b7ee8;
+
+  --secondary: #ecebf6;
+  --secondary-foreground: #1a1730;
+  --muted: #ecebf6;
+  --muted-foreground: #6b6789;
+  --accent: #ecebf6;
+  --accent-foreground: #1a1730;
+
+  --border: #e3e1f0;
+  --input: #e3e1f0;
+  --ring: #6b5dd3;
+
+  --success: #16a34a;
+  --warning: #ea580c;
+  --destructive: #dc2626;
+
+  --chart-1: #6b5dd3;
+  --chart-2: #16a34a;
+  --chart-3: #8b7ee8;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Interaction animations */
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+@keyframes modal-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.animate-in-toast {
+  animation: toast-in 0.25s ease-out;
+}
+.animate-in-modal {
+  animation: modal-in 0.2s ease-out;
+}
+.animate-in-fade {
+  animation: fade-in 0.2s ease-out;
+}
+@media (prefers-reduced-motion: reduce) {
+  .animate-in-toast,
+  .animate-in-modal,
+  .animate-in-fade {
+    animation: none;
+  }
+}
+
+/* Thin custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--muted-foreground);
+}
