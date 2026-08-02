@@ -1,0 +1,44 @@
+@import 'tailwindcss';
+
+:root {
+  --background: 13 9 20;
+  --foreground: 240 240 240;
+  --card: 20 16 28;
+  --card-foreground: 240 240 240;
+  --popover: 20 16 28;
+  --popover-foreground: 240 240 240;
+  --muted: 60 50 80;
+  --muted-foreground: 180 160 200;
+  --accent: 139 92 246;
+  --accent-foreground: 20 16 28;
+  --destructive: 239 68 68;
+  --destructive-foreground: 13 9 20;
+  --border: 40 30 60;
+  --input: 40 30 60;
+  --ring: 139 92 246;
+  --radius: 0.5rem;
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  color: hsl(var(--foreground));
+  background-color: hsl(var(--background));
+}
+
+* {
+  @apply border-border;
+}
+
+button {
+  @apply transition-colors;
+}
+
+input,
+select,
+textarea {
+  @apply bg-input;
+}
