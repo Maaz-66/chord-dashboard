@@ -1,4 +1,6 @@
-@import 'tailwindcss';
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
 :root {
   --background: 13 9 20;
@@ -34,17 +36,17 @@ body {
 }
 
 * {
-  @apply border-border;
+  border-color: hsl(var(--border));
 }
 
 button {
-  @apply transition-colors;
+  transition-color: 0.15s ease;
 }
 
 input,
 select,
 textarea {
-  @apply bg-input;
+  background-color: hsl(var(--input));
 }
 
 @keyframes in-fade {
@@ -53,6 +55,7 @@ textarea {
   }
   to {
     opacity: 1;
+    transform: scale(0.95);
   }
 }
 
